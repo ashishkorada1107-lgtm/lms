@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Dashboard - Dark Theme</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* bg-gray-900 */
+        }
+        .sidebar-link {
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .sidebar-link:hover, .sidebar-link.active {
+            background-color: #374151; /* bg-gray-700 */
+            color: #ffffff;
+        }
+        .course-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="text-gray-200">
+
+    <div class="flex h-screen bg-gray-900">
+        <!-- Sidebar -->
+        <aside class="w-64 flex-shrink-0 hidden md:block bg-gray-800 border-r border-gray-700">
+            <div class="h-full flex flex-col">
+                <!-- Logo -->
+                <div class="h-16 flex items-center justify-center border-b border-gray-700">
+                    <i data-lucide="graduation-cap" class="h-8 w-8 text-blue-500"></i>
+                    <span class="ml-3 text-xl font-bold text-white">LearnSphere</span>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="flex-1 px-4 py-4 space-y-2">
+                    <a href="#" class="sidebar-link active flex items-center px-4 py-2.5 rounded-lg">
+                        <i data-lucide="layout-dashboard" class="h-5 w-5 mr-3"></i>
+                        Dashboard
+                    </a>
+                    <a href="#" class="sidebar-link flex items-center px-4 py-2.5 rounded-lg">
+                        <i data-lucide="book-open" class="h-5 w-5 mr-3"></i>
+                        My Courses
+                    </a>
+                    <a href="#" class="sidebar-link flex items-center px-4 py-2.5 rounded-lg">
+                        <i data-lucide="calendar" class="h-5 w-5 mr-3"></i>
+                        Calendar
+                    </a>
+                    <a href="#" class="sidebar-link flex items-center px-4 py-2.5 rounded-lg">
+                        <i data-lucide="file-check" class="h-5 w-5 mr-3"></i>
+                        Grades
+                    </a>
+                    <a href="#" class="sidebar-link flex items-center px-4 py-2.5 rounded-lg">
+                        <i data-lucide="mail" class="h-5 w-5 mr-3"></i>
+                        Messages
+                    </a>
+                </nav>
+
+                <!-- User Profile in Sidebar -->
+                <div class="px-4 py-4 border-t border-gray-700">
+                    <a href="#" class="sidebar-link flex items-center px-4 py-2.5 rounded-lg">
+                        <i data-lucide="user-circle" class="h-5 w-5 mr-3"></i>
+                        Profile
+                    </a>
+                    <a href="#" class="sidebar-link flex items-center px-4 py-2.5 rounded-lg text-red-400 hover:bg-red-500 hover:text-white">
+                        <i data-lucide="log-out" class="h-5 w-5 mr-3"></i>
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="h-16 flex-shrink-0 bg-gray-800 border-b border-gray-700 flex items-center justify-between px-6">
+                <div class="flex items-center">
+                    <button class="md:hidden mr-4">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                    <h1 class="text-2xl font-semibold text-white">Dashboard</h1>
+                </div>
+
+                <div class="flex items-center space-x-6">
+                    <!-- Search Bar -->
+                    <div class="relative hidden sm:block">
+                        <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400"></i>
+                        <input type="text" placeholder="Search courses..." class="bg-gray-700 text-white rounded-full py-2 pl-10 pr-4 w-64 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    
+                    <!-- Icons -->
+                    <button class="relative">
+                        <i data-lucide="bell" class="h-6 w-6"></i>
+                        <span class="absolute -top-1 -right-1 h-3 w-3 bg-red-500 rounded-full border-2 border-gray-800"></span>
+                    </button>
+
+                    <!-- User Avatar -->
+                    <img src="https://placehold.co/40x40/7c3aed/ffffff?text=A" alt="User Avatar" class="h-10 w-10 rounded-full object-cover">
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="flex-1 overflow-y-auto p-6 md:p-8">
+                <!-- Welcome Banner -->
+                <div class="bg-gray-800 p-6 rounded-2xl mb-8">
+                    <h2 class="text-3xl font-bold text-white">Welcome back, Alex!</h2>
+                    <p class="mt-2 text-gray-400">You have 3 new announcements and 2 upcoming deadlines. Let's get to learning!</p>
+                </div>
+
+                <!-- My Courses Section -->
+                <div>
+                    <h3 class="text-xl font-semibold text-white mb-4">My Courses</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                        <!-- Course Card 1 -->
+                        <div class="course-card bg-gray-800 rounded-2xl overflow-hidden flex flex-col">
+                            <img src="https://placehold.co/600x400/1e40af/ffffff?text=JS" alt="Course Thumbnail" class="h-40 w-full object-cover">
+                            <div class="p-5 flex-1 flex flex-col">
+                                <h4 class="text-lg font-semibold text-white">Advanced JavaScript</h4>
+                                <p class="text-gray-400 text-sm mt-1">Prof. Ada Lovelace</p>
+                                <div class="mt-4 flex-1">
+                                    <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                        <div class="bg-blue-600 h-2.5 rounded-full" style="width: 75%"></div>
+                                    </div>
+                                    <p class="text-right text-sm text-gray-400 mt-1">75% Complete</p>
+                                </div>
+                                <button class="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg transition-colors">Continue Learning</button>
+                            </div>
+                        </div>
+                        <!-- Course Card 2 -->
+                        <div class="course-card bg-gray-800 rounded-2xl overflow-hidden flex flex-col">
+                            <img src="https://placehold.co/600x400/be185d/ffffff?text=UX" alt="Course Thumbnail" class="h-40 w-full object-cover">
+                            <div class="p-5 flex-1 flex flex-col">
+                                <h4 class="text-lg font-semibold text-white">UX Design Fundamentals</h4>
+                                <p class="text-gray-400 text-sm mt-1">Prof. Alan Turing</p>
+                                <div class="mt-4 flex-1">
+                                    <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                        <div class="bg-pink-600 h-2.5 rounded-full" style="width: 45%"></div>
+                                    </div>
+                                    <p class="text-right text-sm text-gray-400 mt-1">45% Complete</p>
+                                </div>
+                                <button class="mt-4 w-full bg-pink-600 hover:bg-pink-700 text-white font-semibold py-2 rounded-lg transition-colors">Continue Learning</button>
+                            </div>
+                        </div>
+                        <!-- Course Card 3 -->
+                        <div class="course-card bg-gray-800 rounded-2xl overflow-hidden flex flex-col">
+                            <img src="https://placehold.co/600x400/047857/ffffff?text=Data" alt="Course Thumbnail" class="h-40 w-full object-cover">
+                            <div class="p-5 flex-1 flex flex-col">
+                                <h4 class="text-lg font-semibold text-white">Data Structures & Algorithms</h4>
+                                <p class="text-gray-400 text-sm mt-1">Prof. Grace Hopper</p>
+                                <div class="mt-4 flex-1">
+                                    <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                        <div class="bg-emerald-600 h-2.5 rounded-full" style="width: 90%"></div>
+                                    </div>
+                                    <p class="text-right text-sm text-gray-400 mt-1">90% Complete</p>
+                                </div>
+                                <button class="mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 rounded-lg transition-colors">Continue Learning</button>
+                            </div>
+                        </div>
+                        <!-- Course Card 4 -->
+                        <div class="course-card bg-gray-800 rounded-2xl overflow-hidden flex flex-col items-center justify-center border-2 border-dashed border-gray-600 hover:border-blue-500 hover:bg-gray-700/50">
+                           <i data-lucide="plus-circle" class="h-12 w-12 text-gray-500"></i>
+                           <p class="mt-2 text-gray-400 font-semibold">Enroll in a new course</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Announcements and Deadlines -->
+                <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Announcements -->
+                    <div class="lg:col-span-2 bg-gray-800 p-6 rounded-2xl">
+                        <h3 class="text-xl font-semibold text-white mb-4">Announcements</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start p-4 bg-gray-700/50 rounded-lg">
+                                <div class="flex-shrink-0 h-10 w-10 bg-blue-500/20 text-blue-400 rounded-full flex items-center justify-center">
+                                    <i data-lucide="award"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="font-semibold text-white">Mid-term grades are now available!</p>
+                                    <p class="text-sm text-gray-400 mt-1">Check the "Grades" section for your updated marks in all courses.</p>
+                                </div>
+                            </li>
+                             <li class="flex items-start p-4 bg-gray-700/50 rounded-lg">
+                                <div class="flex-shrink-0 h-10 w-10 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center">
+                                    <i data-lucide="calendar-check"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="font-semibold text-white">Spring Break Schedule Updated</p>
+                                    <p class="text-sm text-gray-400 mt-1">Please note the updated dates for the upcoming Spring Break.</p>
+                                </div>
+                            </li>
+                             <li class="flex items-start p-4 bg-gray-700/50 rounded-lg">
+                                <div class="flex-shrink-0 h-10 w-10 bg-pink-500/20 text-pink-400 rounded-full flex items-center justify-center">
+                                    <i data-lucide="star"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="font-semibold text-white">Guest Lecture: The Future of AI</p>
+                                    <p class="text-sm text-gray-400 mt-1">Join us this Friday for an exciting guest lecture by a leading AI researcher.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Upcoming Deadlines -->
+                    <div class="bg-gray-800 p-6 rounded-2xl">
+                        <h3 class="text-xl font-semibold text-white mb-4">Upcoming Deadlines</h3>
+                        <ul class="space-y-4">
+                           <li class="flex items-center justify-between p-3 bg-gray-700/50 rounded-lg">
+                               <div>
+                                   <p class="font-semibold text-white">JS Project Proposal</p>
+                                   <p class="text-sm text-gray-400">Advanced JavaScript</p>
+                               </div>
+                               <div class="text-right">
+                                   <p class="font-semibold text-red-400">Tomorrow</p>
+                                   <p class="text-sm text-gray-400">11:59 PM</p>
+                               </div>
+                           </li>
+                           <li class="flex items-center justify-between p-3 bg-gray-700/50 rounded-lg">
+                               <div>
+                                   <p class="font-semibold text-white">UX Case Study</p>
+                                   <p class="text-sm text-gray-400">UX Design Fundamentals</p>
+                               </div>
+                               <div class="text-right">
+                                   <p class="font-semibold text-yellow-400">Sep 25</p>
+                                   <p class="text-sm text-gray-400">11:59 PM</p>
+                               </div>
+                           </li>
+                           <li class="flex items-center justify-between p-3 bg-gray-700/50 rounded-lg">
+                               <div>
+                                   <p class="font-semibold text-white">Algorithm Quiz 5</p>
+                                   <p class="text-sm text-gray-400">Data Structures & Algo</p>
+                               </div>
+                               <div class="text-right">
+                                   <p class="font-semibold text-green-400">Sep 30</p>
+                                   <p class="text-sm text-gray-400">5:00 PM</p>
+                               </div>
+                           </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
